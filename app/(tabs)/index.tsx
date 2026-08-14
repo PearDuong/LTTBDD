@@ -1,69 +1,70 @@
-import AnnouncementsList from "@/src/components/AnnouncementsList";
 import IconButton from "@/src/components/IconButton";
 import SecondaryButton from "@/src/components/SecondaryButton";
 import PrimaryButton from "@/src/PrimaryButton";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
+import AnnouncementsSectionList from "../../src/components/AnnouncementsSectionList";
 
 export default function HomeScreen() {
+  const showExercises = false; // hide Exercise 4 and 5 while working on Exercise 6
+
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>Exercise 4 — Press State System</Text>
+      
 
-      <Text style={styles.subtitle}>
-        Press each control and observe pressed, focused, disabled, and loading
-        states.
-      </Text>
+      {showExercises ? (
+        <>
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>PrimaryButton</Text>
 
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>PrimaryButton</Text>
+            <PrimaryButton
+              label="Primary button"
+              onPress={() => console.log("Primary pressed")}
+            />
 
-        <PrimaryButton
-          label="Primary button"
-          onPress={() => console.log("Primary pressed")}
-        />
+            <PrimaryButton label="Disabled button" disabled />
 
-        <PrimaryButton label="Disabled button" disabled />
+            <PrimaryButton label="Loading button" loading />
+          </View>
 
-        <PrimaryButton label="Loading button" loading />
-      </View>
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>SecondaryButton</Text>
 
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>SecondaryButton</Text>
+            <SecondaryButton
+              label="Secondary button"
+              onPress={() => console.log("Secondary pressed")}
+            />
 
-        <SecondaryButton
-          label="Secondary button"
-          onPress={() => console.log("Secondary pressed")}
-        />
+            <SecondaryButton label="Disabled button" disabled />
 
-        <SecondaryButton label="Disabled button" disabled />
+            <SecondaryButton label="Loading button" loading />
+          </View>
 
-        <SecondaryButton label="Loading button" loading />
-      </View>
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>IconButton</Text>
 
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>IconButton</Text>
+            <View style={styles.iconRow}>
+              <IconButton
+                icon="↻"
+                label="Refresh courses"
+                onPress={() => console.log("Refresh")}
+              />
 
-        <View style={styles.iconRow}>
-          <IconButton
-            icon="↻"
-            label="Refresh courses"
-            onPress={() => console.log("Refresh")}
-          />
+              <IconButton icon="★" label="Favorite course" />
 
-          <IconButton icon="★" label="Favorite course" />
+              <IconButton icon="×" label="Close" disabled />
 
-          <IconButton icon="×" label="Close" disabled />
-
-          <IconButton icon="..." label="Loading" loading />
+              <IconButton icon="..." label="Loading" loading />
+            </View>
+          </View>
+        </>
+      ) : (
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>
+            Exercise 6 — Announcements (SectionList)
+          </Text>
+          <AnnouncementsSectionList />
         </View>
-      </View>
-
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>
-          Exercise 5 — Announcements (FlatList)
-        </Text>
-        <AnnouncementsList />
-      </View>
+      )}
     </ScrollView>
   );
 }
