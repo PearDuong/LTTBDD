@@ -1,70 +1,95 @@
-import { ScrollView, StyleSheet, Text } from 'react-native';
-import CourseCard from '../../src/components/CourseCard';
+import IconButton from "@/src/components/IconButton";
+import SecondaryButton from "@/src/components/SecondaryButton";
+import PrimaryButton from "@/src/PrimaryButton";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 
 export default function HomeScreen() {
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>Exercise 3 — Image Resilience</Text>
+      <Text style={styles.title}>Exercise 4 — Press State System</Text>
 
       <Text style={styles.subtitle}>
-        Every card keeps its course information and action available
-        even when its image is unavailable.
+        Press each control and observe pressed, focused, disabled, and loading
+        states.
       </Text>
 
-      <CourseCard
-        code="SE101"
-        title="Local Image — Software Engineering"
-        mode="local"
-      />
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>PrimaryButton</Text>
 
-      <CourseCard
-        code="SE102"
-        title="Remote Image — Mobile Development"
-        mode="remote"
-      />
+        <PrimaryButton
+          label="Primary button"
+          onPress={() => console.log("Primary pressed")}
+        />
 
-      <CourseCard
-        code="SE103"
-        title="Loading Image — Database Systems"
-        mode="loading"
-      />
+        <PrimaryButton label="Disabled button" disabled />
 
-      <CourseCard
-        code="SE104"
-        title="Failed Image — Distributed Systems"
-        mode="failed"
-      />
+        <PrimaryButton label="Loading button" loading />
+      </View>
 
-      <CourseCard
-        code="SE105"
-        title="Informative Image — Artificial Intelligence"
-        mode="informative"
-      />
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>SecondaryButton</Text>
 
-      <CourseCard
-        code="SE106"
-        title="Decorative Image — Software Testing"
-        mode="decorative"
-      />
+        <SecondaryButton
+          label="Secondary button"
+          onPress={() => console.log("Secondary pressed")}
+        />
+
+        <SecondaryButton label="Disabled button" disabled />
+
+        <SecondaryButton label="Loading button" loading />
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>IconButton</Text>
+
+        <View style={styles.iconRow}>
+          <IconButton
+            icon="↻"
+            label="Refresh courses"
+            onPress={() => console.log("Refresh")}
+          />
+
+          <IconButton icon="★" label="Favorite course" />
+
+          <IconButton icon="×" label="Close" disabled />
+
+          <IconButton icon="..." label="Loading" loading />
+        </View>
+      </View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    padding: 20,
+    padding: 24,
     paddingTop: 60,
+    paddingBottom: 40,
   },
 
   title: {
     fontSize: 26,
-    fontWeight: '700',
+    fontWeight: "700",
   },
 
   subtitle: {
     marginTop: 8,
-    marginBottom: 20,
-    fontSize: 16,
     lineHeight: 24,
+  },
+
+  section: {
+    marginTop: 28,
+    gap: 12,
+  },
+
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: "700",
+    marginBottom: 4,
+  },
+
+  iconRow: {
+    flexDirection: "row",
+    gap: 16,
   },
 });
