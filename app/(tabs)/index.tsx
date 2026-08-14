@@ -1,3 +1,4 @@
+import AnnouncementsList from "@/src/components/AnnouncementsList";
 import IconButton from "@/src/components/IconButton";
 import SecondaryButton from "@/src/components/SecondaryButton";
 import PrimaryButton from "@/src/PrimaryButton";
@@ -55,6 +56,13 @@ export default function HomeScreen() {
 
           <IconButton icon="..." label="Loading" loading />
         </View>
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>
+          Exercise 5 — Announcements (FlatList)
+        </Text>
+        <AnnouncementsList />
       </View>
     </ScrollView>
   );
