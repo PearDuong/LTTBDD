@@ -2,15 +2,13 @@ import IconButton from "@/src/components/IconButton";
 import SecondaryButton from "@/src/components/SecondaryButton";
 import PrimaryButton from "@/src/PrimaryButton";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
-import AnnouncementsSectionList from "../../src/components/AnnouncementsSectionList";
+import CourseCardGrid from "../../src/components/CourseCardGrid";
 
 export default function HomeScreen() {
   const showExercises = false; // hide Exercise 4 and 5 while working on Exercise 6
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      
-
       {showExercises ? (
         <>
           <View style={styles.section}>
@@ -60,9 +58,9 @@ export default function HomeScreen() {
       ) : (
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>
-            Exercise 6 — Announcements (SectionList)
+            Exercise 7 — Course card grid (Responsive)
           </Text>
-          <AnnouncementsSectionList />
+          <CourseCardGrid />
         </View>
       )}
     </ScrollView>
