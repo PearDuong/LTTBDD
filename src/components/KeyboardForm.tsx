@@ -5,6 +5,7 @@ import {
     KeyboardAvoidingView,
     NativeSyntheticEvent,
     Platform,
+    Pressable,
     ScrollView,
     StyleSheet,
     Text,
@@ -175,12 +176,35 @@ export default function KeyboardForm() {
   return (
     <View>
       <View style={{ flexDirection: "row", gap: 12 }}>
-        <Text style={styles.toggle} onPress={() => setShowBad(true)}>
-          Show bad
-        </Text>
-        <Text style={styles.toggle} onPress={() => setShowBad(false)}>
-          Show good
-        </Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Show bad form"
+          accessibilityState={{ selected: showBad }}
+          onPress={() => setShowBad(true)}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          style={({ pressed }) => ({
+            opacity: pressed ? 0.7 : 1,
+            paddingVertical: 6,
+            paddingHorizontal: 8,
+          })}
+        >
+          <Text style={styles.toggle}>Show bad</Text>
+        </Pressable>
+
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Show good form"
+          accessibilityState={{ selected: !showBad }}
+          onPress={() => setShowBad(false)}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          style={({ pressed }) => ({
+            opacity: pressed ? 0.7 : 1,
+            paddingVertical: 6,
+            paddingHorizontal: 8,
+          })}
+        >
+          <Text style={styles.toggle}>Show good</Text>
+        </Pressable>
       </View>
       {showBad ? <BadForm /> : <GoodForm />}
     </View>
@@ -189,13 +213,11 @@ export default function KeyboardForm() {
 
 const styles = StyleSheet.create({
   formContainer: {
-    height: 420,
     marginTop: 8,
     borderWidth: 1,
     borderColor: "#ddd",
     borderRadius: 8,
     padding: 8,
-    overflow: "hidden",
   },
   demoTitle: {
     fontWeight: "700",

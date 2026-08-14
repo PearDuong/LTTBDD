@@ -23,7 +23,11 @@ const SAMPLE_ANNOUNCEMENTS: Announcement[] = [
 
 function AnnouncementItem({ item }: { item: Announcement }) {
   return (
-    <View style={styles.item}>
+    <View
+      style={styles.item}
+      accessible={true}
+      accessibilityLabel={`${item.title}. ${item.body ?? ""}`}
+    >
       <Text style={styles.itemTitle}>{item.title}</Text>
       {item.body ? <Text style={styles.itemBody}>{item.body}</Text> : null}
     </View>
@@ -46,7 +50,7 @@ export default function AnnouncementsList({
       keyExtractor={(item) => item.id}
       ItemSeparatorComponent={() => <View style={styles.separator} />}
       ListHeaderComponent={() => (
-        <View style={styles.header}>
+        <View style={styles.header} accessible accessibilityRole="header">
           <Text style={styles.headerText}>Announcements</Text>
         </View>
       )}
@@ -79,7 +83,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   footerText: {
-    color: "#666",
+    color: "#444",
     fontSize: 12,
   },
   separator: {
@@ -96,14 +100,14 @@ const styles = StyleSheet.create({
   },
   itemBody: {
     marginTop: 4,
-    color: "#444",
+    color: "#333",
   },
   empty: {
     padding: 24,
     alignItems: "center",
   },
   emptyText: {
-    color: "#666",
+    color: "#444",
   },
   emptyContainer: {
     flex: 1,

@@ -21,6 +21,7 @@ export default function PrimaryButton({
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={label}
       accessibilityState={{
         disabled: isDisabled,
         busy: loading,

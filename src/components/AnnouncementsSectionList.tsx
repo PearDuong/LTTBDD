@@ -1,10 +1,5 @@
 import React, { useMemo } from "react";
-import {
-    SectionList,
-    StyleSheet,
-    Text,
-    View
-} from "react-native";
+import { SectionList, StyleSheet, Text, View } from "react-native";
 
 export type Announcement = {
   id: string;
@@ -81,7 +76,13 @@ function groupAnnouncements(items: Announcement[]): SectionType[] {
 
 function Item({ item }: { item: Announcement }) {
   return (
-    <View style={styles.item}>
+    <View
+      style={styles.item}
+      accessible={true}
+      accessibilityLabel={`${item.title}. ${item.body ?? ""}. ${new Date(
+        item.timestamp,
+      ).toLocaleString()}`}
+    >
       <Text style={styles.itemTitle}>{item.title}</Text>
       {item.body ? <Text style={styles.itemBody}>{item.body}</Text> : null}
       <Text style={styles.itemTime}>
@@ -104,7 +105,11 @@ export default function AnnouncementsSectionList({
       keyExtractor={(item) => item.id}
       renderItem={({ item }) => <Item item={item} />}
       renderSectionHeader={({ section }) => (
-        <View style={styles.sectionHeader}>
+        <View
+          style={styles.sectionHeader}
+          accessible
+          accessibilityRole="header"
+        >
           <Text style={styles.sectionHeaderText}>{section.title}</Text>
         </View>
       )}
@@ -142,18 +147,18 @@ const styles = StyleSheet.create({
   },
   itemBody: {
     marginTop: 4,
-    color: "#444",
+    color: "#333",
   },
   itemTime: {
     marginTop: 6,
     fontSize: 12,
-    color: "#666",
+    color: "#444",
   },
   empty: {
     padding: 24,
     alignItems: "center",
   },
   emptyText: {
-    color: "#666",
+    color: "#444",
   },
 });

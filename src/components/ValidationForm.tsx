@@ -124,28 +124,39 @@ export default function ValidationForm() {
         <View style={styles.row}>
           <Text style={styles.label}>Name</Text>
           <TextInput
+            accessibilityLabel="Full name"
             style={styles.input}
             value={values.name}
             onChangeText={(t) => update("name", t)}
             placeholder="Full name"
           />
-          {errors.name ? <Text style={styles.error}>{errors.name}</Text> : null}
+          {errors.name ? (
+            <Text accessibilityLiveRegion="polite" style={styles.error}>
+              {errors.name}
+            </Text>
+          ) : null}
         </View>
 
         <View style={styles.row}>
           <Text style={styles.label}>ID</Text>
           <TextInput
+            accessibilityLabel="Course ID"
             style={styles.input}
             value={values.id}
             onChangeText={(t) => update("id", t)}
             placeholder="ID (4-10 chars)"
           />
-          {errors.id ? <Text style={styles.error}>{errors.id}</Text> : null}
+          {errors.id ? (
+            <Text accessibilityLiveRegion="polite" style={styles.error}>
+              {errors.id}
+            </Text>
+          ) : null}
         </View>
 
         <View style={styles.row}>
           <Text style={styles.label}>Email</Text>
           <TextInput
+            accessibilityLabel="Email address"
             style={styles.input}
             value={values.email}
             onChangeText={(t) => update("email", t)}
@@ -154,21 +165,26 @@ export default function ValidationForm() {
             autoCapitalize="none"
           />
           {errors.email ? (
-            <Text style={styles.error}>{errors.email}</Text>
+            <Text accessibilityLiveRegion="polite" style={styles.error}>
+              {errors.email}
+            </Text>
           ) : null}
         </View>
 
         <View style={styles.row}>
           <Text style={styles.label}>Summary</Text>
           <TextInput
+            accessibilityLabel={`Summary (max ${MAX_SUMMARY} characters)`}
             style={[styles.input, styles.multiline]}
             value={values.summary}
             onChangeText={(t) => update("summary", t)}
-            placeholder="Short summary (max 200 chars)"
+            placeholder={`Short summary (max ${MAX_SUMMARY} chars)`}
             multiline
           />
           {errors.summary ? (
-            <Text style={styles.error}>{errors.summary}</Text>
+            <Text accessibilityLiveRegion="polite" style={styles.error}>
+              {errors.summary}
+            </Text>
           ) : null}
         </View>
 
@@ -195,7 +211,6 @@ export default function ValidationForm() {
 const styles = StyleSheet.create({
   title: { fontWeight: "700", fontSize: 18, marginBottom: 8 },
   container: {
-    maxHeight: 420,
     borderWidth: 1,
     borderColor: "#ddd",
     borderRadius: 8,

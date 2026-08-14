@@ -105,7 +105,13 @@ export default function CourseCard({ title, code, mode }: CourseCardProps) {
           be loaded.
         </Text>
 
-        <Pressable style={styles.button}>
+        <Pressable
+          style={styles.button}
+          accessibilityRole="button"
+          accessibilityLabel={`View course ${title}`}
+          accessibilityHint={`Opens details for ${title} (${code})`}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+        >
           <Text style={styles.buttonText}>View course</Text>
         </Pressable>
       </View>
