@@ -2,10 +2,10 @@ import IconButton from "@/src/components/IconButton";
 import SecondaryButton from "@/src/components/SecondaryButton";
 import PrimaryButton from "@/src/PrimaryButton";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
-import KeyboardForm from "../../src/components/KeyboardForm";
+import ValidationForm from "../../src/components/ValidationForm";
 
 export default function HomeScreen() {
-  const showExercises = false; // hide Exercise 4 and 5 while working on Exercise 6
+  const showExercises = false; // toggle to reveal earlier exercises
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
@@ -58,9 +58,9 @@ export default function HomeScreen() {
       ) : (
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>
-            Exercise 8 — Keyboard form (hide/fix)
+            Exercise 9 — Actionable field errors
           </Text>
-          <KeyboardForm />
+          <ValidationForm />
         </View>
       )}
     </ScrollView>
