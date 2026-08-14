@@ -1,98 +1,195 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View style={styles.container}>
+      <Text style={styles.title}>
+        Bảng điều khiển học tập và thông tin sinh viên trong khuôn viên trường
+      </Text>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      <Text style={styles.subtitle}>
+        Chào mừng bạn đến với hệ thống quản lý học tập và các dịch vụ học vụ của trường đại học
+      </Text>
+
+      <View style={styles.cardRow}>
+        <Pressable style={styles.card}>
+          <Text style={styles.cardTitle}>
+            Thông tin hồ sơ sinh viên và tình trạng học tập hiện tại
+          </Text>
+
+          <Text style={styles.cardValue}>
+            Xem thông tin cá nhân, mã số sinh viên và các thông tin học vụ liên quan
+          </Text>
+        </Pressable>
+
+        <Pressable style={styles.card}>
+          <Text style={styles.cardTitle}>
+            Danh sách các học phần và môn học đang được đăng ký trong học kỳ hiện tại
+          </Text>
+
+          <Text style={styles.cardValue}>
+            Có năm học phần đang được đăng ký và theo dõi tiến độ học tập
+          </Text>
+        </Pressable>
+      </View>
+
+      <View style={styles.announcementSection}>
+        <Text style={styles.sectionTitle}>
+          Thông báo học vụ và những thông tin quan trọng dành cho sinh viên
+        </Text>
+
+        <Pressable style={styles.announcementItem}>
+          <Text style={styles.announcementText}>
+            Lịch thi cuối kỳ và thời gian kiểm tra của các học phần đã được cập nhật
+          </Text>
+
+          <Text style={styles.arrow}>→</Text>
+        </Pressable>
+
+        <Pressable style={styles.announcementItem}>
+          <Text style={styles.announcementText}>
+            Hạn cuối cùng để hoàn thành học phí và các thủ tục tài chính của học kỳ
+          </Text>
+
+          <Text style={styles.arrow}>→</Text>
+        </Pressable>
+
+        <Pressable style={styles.allButton}>
+          <Text style={styles.allButtonText}>
+            Xem toàn bộ danh sách thông báo và những cập nhật mới nhất từ nhà trường
+          </Text>
+        </Pressable>
+      </View>
+
+      <View style={styles.navigation}>
+        <Pressable style={styles.navItem}>
+          <Text style={styles.navLabel}>
+            Trang chủ và bảng điều khiển chính
+          </Text>
+        </Pressable>
+
+        <Pressable style={styles.navItem}>
+          <Text style={styles.navLabel}>
+            Danh sách học phần và khóa học của sinh viên
+          </Text>
+        </Pressable>
+
+        <Pressable style={styles.navItem}>
+          <Text style={styles.navLabel}>
+            Hồ sơ cá nhân và thông tin tài khoản sinh viên
+          </Text>
+        </Pressable>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
+  container: {
+    flex: 1,
+    paddingHorizontal: 24,
+    paddingTop: 60,
+    paddingBottom: 20,
+  },
+
+  title: {
+  fontSize: 24,
+  fontWeight: '700',
+},
+
+  subtitle: {
+  marginTop: 8,
+  marginBottom: 24,
+  fontSize: 20,
+  lineHeight: 28,
+},
+
+  cardRow: {
     flexDirection: 'row',
+    gap: 12,
+  },
+
+ card: {
+  flex: 1,
+  minWidth: 0,
+  padding: 20,
+  borderRadius: 12,
+  backgroundColor: '#eeeeee',
+},
+
+  cardTitle: {
+    fontSize: 20,
+    fontWeight: '700',
+  },
+
+  cardValue: {
+  marginTop: 8,
+  fontSize: 18,
+  lineHeight: 26,
+},
+
+  announcementSection: {
+    marginTop: 24,
+  },
+
+  sectionTitle: {
+  fontSize: 22,
+  fontWeight: '700',
+  marginBottom: 12,
+  lineHeight: 30,
+},
+
+  announcementItem: {
+  flexDirection: 'row',
+  alignItems: 'flex-start',
+  paddingVertical: 14,
+  borderBottomWidth: 1,
+  borderBottomColor: '#dddddd',
+},
+
+  announcementText: {
+  flex: 1,
+  minWidth: 0,
+  fontSize: 18,
+  lineHeight: 26,
+},
+  arrow: {
+  fontSize: 24,
+  marginLeft: 12,
+},
+
+  allButton: {
+  marginTop: 20,
+  paddingHorizontal: 16,
+  paddingVertical: 14,
+  borderRadius: 8,
+  alignItems: 'center',
+  backgroundColor: '#222222',
+},
+
+  allButtonText: {
+  color: '#ffffff',
+  fontSize: 18,
+  fontWeight: '600',
+  textAlign: 'center',
+  lineHeight: 26,
+},
+
+  navigation: {
+  marginTop: 24,
+  flexDirection: 'row',
+  paddingVertical: 12,
+},
+
+  navItem: {
+    flex: 1,
     alignItems: 'center',
-    gap: 8,
+    paddingHorizontal: 4,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
+
+  navLabel: {
+  fontSize: 18,
+  lineHeight: 24,
+  textAlign: 'center',
+},
 });
