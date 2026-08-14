@@ -1,20 +1,20 @@
+import { useState } from "react";
 import {
-  ActivityIndicator,
-  Image,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
-import { useState } from 'react';
+    ActivityIndicator,
+    Image,
+    Pressable,
+    StyleSheet,
+    Text,
+    View,
+} from "react-native";
 
 type ImageMode =
-  | 'local'
-  | 'remote'
-  | 'loading'
-  | 'failed'
-  | 'informative'
-  | 'decorative';
+  | "local"
+  | "remote"
+  | "loading"
+  | "failed"
+  | "informative"
+  | "decorative";
 
 interface CourseCardProps {
   title: string;
@@ -22,34 +22,29 @@ interface CourseCardProps {
   mode: ImageMode;
 }
 
-const LOCAL_IMAGE = require('../../assets/images/icon.png');
+const LOCAL_IMAGE = require("../../assets/images/icon.png");
 
 const REMOTE_IMAGE =
-  'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800';
+  "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800";
 
-const FAILED_IMAGE =
-  'https://example.com/image-that-does-not-exist.jpg';
+const FAILED_IMAGE = "https://example.com/image-that-does-not-exist.jpg";
 
-export default function CourseCard({
-  title,
-  code,
-  mode,
-}: CourseCardProps) {
-  const [loading, setLoading] = useState(mode === 'loading');
-  const [failed, setFailed] = useState(mode === 'failed');
+export default function CourseCard({ title, code, mode }: CourseCardProps) {
+  const [loading, setLoading] = useState(mode === "loading");
+  const [failed, setFailed] = useState(mode === "failed");
 
   const getImageSource = () => {
     switch (mode) {
-      case 'local':
-      case 'informative':
-      case 'decorative':
+      case "local":
+      case "informative":
+      case "decorative":
         return LOCAL_IMAGE;
 
-      case 'remote':
-      case 'loading':
+      case "remote":
+      case "loading":
         return { uri: REMOTE_IMAGE };
 
-      case 'failed':
+      case "failed":
         return { uri: FAILED_IMAGE };
 
       default:
@@ -77,11 +72,9 @@ export default function CourseCard({
               setFailed(true);
             }}
             accessibilityLabel={
-              mode === 'informative'
-                ? `${title} course image`
-                : undefined
+              mode === "informative" ? `${title} course image` : undefined
             }
-            accessible={mode === 'informative'}
+            accessible={mode === "informative"}
           />
         )}
 
@@ -94,9 +87,7 @@ export default function CourseCard({
 
         {failed && (
           <View style={styles.placeholder}>
-            <Text style={styles.placeholderTitle}>
-              Image unavailable
-            </Text>
+            <Text style={styles.placeholderTitle}>Image unavailable</Text>
             <Text style={styles.placeholderText}>
               Course information is still available.
             </Text>
@@ -110,8 +101,8 @@ export default function CourseCard({
         <Text style={styles.title}>{title}</Text>
 
         <Text style={styles.description}>
-          This course can still be viewed and selected even if the
-          image cannot be loaded.
+          This course can still be viewed and selected even if the image cannot
+          be loaded.
         </Text>
 
         <Pressable style={styles.button}>
@@ -124,31 +115,31 @@ export default function CourseCard({
 
 const styles = StyleSheet.create({
   card: {
-    width: '100%',
+    width: "100%",
     marginBottom: 16,
     borderRadius: 14,
-    overflow: 'hidden',
-    backgroundColor: '#eeeeee',
+    overflow: "hidden",
+    backgroundColor: "#eeeeee",
   },
 
   imageContainer: {
-    width: '100%',
+    width: "100%",
     height: 150,
-    position: 'relative',
-    backgroundColor: '#dddddd',
+    position: "relative",
+    backgroundColor: "#dddddd",
   },
 
   image: {
-    width: '100%',
-    height: '100%',
+    width: "100%",
+    height: "100%",
   },
 
   overlay: {
-    position: 'absolute',
+    position: "absolute",
     inset: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(255,255,255,0.75)',
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "rgba(255,255,255,0.75)",
   },
 
   overlayText: {
@@ -158,19 +149,19 @@ const styles = StyleSheet.create({
 
   placeholder: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     padding: 20,
   },
 
   placeholderTitle: {
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: "700",
   },
 
   placeholderText: {
     marginTop: 6,
-    textAlign: 'center',
+    textAlign: "center",
   },
 
   content: {
@@ -179,13 +170,13 @@ const styles = StyleSheet.create({
 
   code: {
     fontSize: 13,
-    fontWeight: '600',
+    fontWeight: "600",
   },
 
   title: {
     marginTop: 4,
     fontSize: 20,
-    fontWeight: '700',
+    fontWeight: "700",
   },
 
   description: {
@@ -197,12 +188,12 @@ const styles = StyleSheet.create({
     marginTop: 14,
     paddingVertical: 12,
     borderRadius: 8,
-    alignItems: 'center',
-    backgroundColor: '#222222',
+    alignItems: "center",
+    backgroundColor: "#222222",
   },
 
   buttonText: {
-    color: '#ffffff',
-    fontWeight: '600',
+    color: "#ffffff",
+    fontWeight: "600",
   },
 });
