@@ -11,7 +11,8 @@ import HomeScreen from './src/baimau/HomeScreen';
 import CartScreen from './src/baimau/CartScreen';
 import LoginFormScreen from './src/baimau/LoginFormScreen';
 import ProductScreen from './src/baimau/ProductScreen';
-import SearchAndTotalScreen from './src/baimau/SearchAndTotalScreen'; // Thêm import SearchAndTotalScreen
+import SearchAndTotalScreen from './src/baimau/SearchAndTotalScreen';
+import TodoScreen from './src/baimau/TodoScreen'; // Thêm import bài tổng hợp
 import { UserContext } from './src/baimau/UserContext';
 import { ThemeContext } from './src/baimau/ThemeContext';
 
@@ -75,8 +76,8 @@ export default function App() {
         </View>
         <UserContext.Provider 
           value={{ 
-            name: 'Lê Văn Dương', 
-            email: 'Duong@gmail.com', 
+            name: 'Nguyễn Văn An', 
+            email: 'an.nguyen@example.com', 
             avatar: 'https://reactnative.dev/img/tiny_logo.png' 
           }}
         >
@@ -139,6 +140,17 @@ export default function App() {
           <Button title="← Quay lại Menu" onPress={() => setCurrentScreen('menu')} />
         </View>
         <SearchAndTotalScreen />
+      </SafeAreaView>
+    );
+  }
+
+  if (currentScreen === 'todoApp') {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.navBar}>
+          <Button title="← Quay lại Menu" onPress={() => setCurrentScreen('menu')} />
+        </View>
+        <TodoScreen />
       </SafeAreaView>
     );
   }
@@ -215,6 +227,14 @@ export default function App() {
           <Button 
             title="Bài 10: Tìm kiếm và tính tổng (Search & Total)" 
             onPress={() => setCurrentScreen('searchTotal')} 
+          />
+        </View>
+
+        <View style={styles.buttonSpacing}>
+          <Button 
+            title="🌟 Tổng hợp: Quản lý công việc cá nhân" 
+            color="#2e7d32"
+            onPress={() => setCurrentScreen('todoApp')} 
           />
         </View>
       </View>
